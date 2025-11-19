@@ -1,0 +1,195 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f4f9;
+    color: #333;
+}
+
+.skip {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: #00c3ff;
+    padding: 10px;
+    color: white;
+    transition: 0.3s;
+}
+.skip:focus { top: 0; }
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background: #1a1a1a;
+}
+
+.logo-animado {
+    width: 80px;
+    height: 80px;
+    animation: logoMover 2s ease-in-out infinite alternate;
+}
+
+@keyframes logoMover {
+    from {
+        transform: translateX(0);
+        background-color: red;
+        border-radius: 0;
+    }
+    to {
+        transform: translateX(40px);
+        background-color: blue;
+        border-radius: 50%;
+    }
+}
+
+.nav__list {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav__link {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.nav__item--dropdown {
+    position: relative;
+}
+
+.dropdown {
+    display: none;
+    position: absolute;
+    background: #1a1a1a;
+    padding: 10px 0;
+    border: 2px solid #00c3ff;
+    border-radius: 6px;
+    top: 25px;
+    width: 180px;
+}
+
+.nav__item--dropdown:hover .dropdown {
+    display: block;
+}
+
+.dropdown li { list-style: none; }
+.dropdown a {
+    color: white;
+    padding: 10px;
+    display: block;
+}
+.dropdown a:hover { background: #00c3ff; }
+
+.hero {
+    text-align: center;
+    padding: 80px 20px;
+    color: #1a1a1a;
+}
+
+.hero__title {
+    font-size: 2.8rem;
+    opacity: 0;
+    animation: aparecerTexto 2s forwards;
+}
+
+.hero__subtitle {
+    font-size: 1.3rem;
+    margin-top: 10px;
+    opacity: 0;
+    animation: aparecerTexto 2s forwards;
+    animation-delay: .6s;
+}
+
+@keyframes aparecerTexto {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.btn {
+    background: #00c3ff;
+    padding: 12px 25px;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    display: inline-block;
+    margin: 20px 10px;
+}
+.btn:hover { background: #0097cc; }
+
+.bienvenida__texto {
+    text-align: center;
+    font-size: 1.8rem;
+    opacity: 0;
+    animation: aparecerBienvenido 2s forwards;
+}
+
+@keyframes aparecerBienvenido {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.galeria {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    padding: 40px 0;
+}
+
+.galeria__item {
+    width: 260px;
+    height: 170px;
+    border-radius: 12px;
+    background-size: cover;
+    background-position: center;
+    animation: cambiarImg 6s infinite;
+}
+
+.img1 { background-image: url("../imagenes/ale\ y\ alfo.jpeg"); }
+.img2 { background-image: url("../imagenes/compu.jpeg"); animation-delay: 2s; }
+.img3 { background-image: url("../imagenes/banner\ 2.jpeg"); animation-delay: 4s; }
+
+@keyframes cambiarImg {
+    0% { opacity: 0; transform: scale(0.9); }
+    10% { opacity: 1; transform: scale(1); }
+    40% { opacity: 1; }
+    50% { opacity: 0; transform: scale(1.1); }
+    100% { opacity: 0; }
+}
+
+.tarjetas {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 50px 0;
+}
+
+.tarjeta {
+    width: 270px;
+    padding: 20px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 16px rgba(0,0,0,.3);
+    opacity: 0;
+    animation: aparecerTarjeta 1.5s forwards;
+}
+
+.tarjeta:nth-child(1) { animation-delay: .4s; }
+.tarjeta:nth-child(2) { animation-delay: .8s; }
+.tarjeta:nth-child(3) { animation-delay: 1.2s; }
+
+.tarjeta:hover { transform: scale(1.05); }
+
+@keyframes aparecerTarjeta {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.footer {
+    text-align: center;
+    padding: 20px;
+    background: #1a1a1a;
+    color: #fff;
+}
+
